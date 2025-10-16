@@ -22,8 +22,12 @@ RUN set -eux; \
         libasound2 \
         alsa-utils \
         ffmpeg \
+        procps \
+        lftp \
+        sox libsox-fmt-all \
         git \
-        ca-certificates; \
+        ca-certificates \
+        build-essential; \
     rm -rf /var/lib/apt/lists/*
 
 # pytorch 2.2 line for python 3.11 + ultralytics

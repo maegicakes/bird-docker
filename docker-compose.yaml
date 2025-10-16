@@ -6,12 +6,12 @@ services:
     devices:
       - "/dev/snd:/dev/snd"
     volumes:
-      - /home/pi/data/recordings:/opt/bird-files/recordings
-      - /home/pi/data/data_temp_Audios:/opt/bird-files/data_temp/Audios
+      - /home/raspi/pi/data/recordings:/opt/bird-files/record/recordings
+      - /home/raspi/pi/data/data_temp_Audios:/opt/bird-files/record/data_temp/Audios
 
     environment:
       TZ: Asia/Singapore
-      RECORDINGS_DIR: /opt/bird-files/recordings
+      RECORDINGS_DIR: /opt/bird-files/record/recordings
 
       RECORD_CMD: python -u record/record_upload.py
       PREDICT_CMD: python -u record/Code/predict_on_audio.py
@@ -20,7 +20,7 @@ services:
       FORCE_ARECORD_DEVICE: "1"
 
     # defining virtual mic (dsnoop) before starting runner
-    command: >
+    command: 
       bash -lc 'printf "%s\n"
       "pcm.mic_in {"
       "  type dsnoop"
